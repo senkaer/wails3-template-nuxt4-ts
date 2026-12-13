@@ -24,7 +24,7 @@ Before getting started, make sure you have the following installed:
 ### Initialize from Template
 
 ```bash
-wails3 init -n "Your Project Name" -t https://github.com/seinkytarlicht/wails3-template-nuxt4-ts
+wails3 init -n "Your Project Name" -t https://github.com/seink4/wails3-template-nuxt4-ts
 ```
 
 ## Development
