@@ -1,8 +1,8 @@
 # yaml-language-server: $schema=https://v3.wails.io/schemas/template.v3.json
-name: "Wails 3 Template for Nuxt 4"
+name: "Wails v3 Template for Nuxt v4"
 shortname: "wails3-template-nuxt4-ts"
-author: "seinkytarlicht"
-description: "Minimal Wails 3 Template for Nuxt 4"
+author: "Senka Erlicht"
+description: "Minimal Wails v3 Template for Nuxt v4"
 helpurl: "https://github.com/senkaer/wails3-template-nuxt4-ts"
 version: v0.0.1
 wailsVersion: 3
