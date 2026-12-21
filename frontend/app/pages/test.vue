@@ -1,72 +1,151 @@
-<script setup lang="ts"></script>
+<script setup lang="ts">
+import { Clipboard, Dialogs, System, Window } from "@wailsio/runtime";
+
+const result = ref("Click a button to try it.");
+const text = ref("Hello from Wails");
+
+async function run(action: () => Promise<unknown>) {
+    try {
+        const value = await action();
+        result.value =
+            typeof value === "string"
+                ? value || "(empty)"
+                : value
+                  ? JSON.stringify(value, null, 2)
+                  : "Done.";
+    } catch (error) {
+        result.value = `Failed: ${error}`;
+    }
+}
+
+const systemInfo = () => run(() => System.Environment());
+const showDialog = () =>
+    run(() => Dialogs.Info({ Title: "Test", Message: "Native dialog works." }));
+const pickFile = () =>
+    run(() => Dialogs.OpenFile({ Title: "Pick a file", CanChooseFiles: true }));
+const copy = () =>
+    run(async () => {
+        await Clipboard.SetText(text.value);
+        return "Copied to clipboard.";
+    });
+const paste = () => run(() => Clipboard.Text());
+const minimise = () => run(() => Window.Minimise());
+const maximise = () => run(() => Window.ToggleMaximise());
+const fullscreen = () => run(() => Window.ToggleFullscreen());
+</script>
 
 <template>
-  <main class="not-found">
-    <section class="card">
-      <h2>Test Page</h2>
-      <NuxtLink class="btn" to="/">Back Home</NuxtLink>
-    </section>
-  </main>
+    <main class="page">
+        <div class="content">
+            <NuxtLink to="/">Back to home</NuxtLink>
+            <h1>Test page</h1>
+
+            <h2>System and dialogs</h2>
+            <div class="row">
+                <button @click="systemInfo">Show system info</button>
+                <button @click="showDialog">Show dialog</button>
+                <button @click="pickFile">Pick a file</button>
+            </div>
+
+            <h2>Clipboard</h2>
+            <div class="row">
+                <input v-model="text" aria-label="Text to copy" />
+                <button @click="copy">Copy</button>
+                <button @click="paste">Read clipboard</button>
+            </div>
+
+            <h2>Window</h2>
+            <div class="row">
+                <button @click="minimise">Minimise</button>
+                <button @click="maximise">Toggle maximise</button>
+                <button @click="fullscreen">Toggle fullscreen</button>
+            </div>
+
+            <pre aria-live="polite">{{ result }}</pre>
+        </div>
+    </main>
 </template>
 
 <style scoped>
-:global(*) {
-  margin: 0;
-  padding: 0;
-  box-sizing: border-box;
+.page {
+    --bg: #f7f8fa;
+    --text: #1c2230;
+    --line: #d8dce4;
+    --field: #ffffff;
+    --accent: #c4323d;
+
+    min-height: 100vh;
+    padding: 32px;
+    background: var(--bg);
+    color: var(--text);
+    font-family:
+        system-ui,
+        -apple-system,
+        "Segoe UI",
+        sans-serif;
 }
 
-:global(html),
-:global(body) {
-  width: 100%;
-  height: 100%;
+@media (prefers-color-scheme: dark) {
+    .page {
+        --bg: #171a21;
+        --text: #eceef3;
+        --line: #323845;
+        --field: #1f232c;
+        --accent: #e8656e;
+    }
 }
 
-.not-found {
-  min-height: 100vh;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  background: radial-gradient(circle at top, #1e293b, #020617);
-  color: white;
+.content {
+    max-width: 640px;
+    margin: 0 auto;
 }
 
-.card {
-  width: 420px;
-  padding: 40px;
-  text-align: center;
-  border-radius: 12px;
-  background: rgba(255, 255, 255, 0.08);
-  backdrop-filter: blur(12px);
-  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.4);
+a {
+    color: var(--accent);
 }
 
 h1 {
-  font-size: 90px;
-  line-height: 1;
-  margin-bottom: 10px;
+    margin: 16px 0 8px;
+    font-size: 28px;
 }
 
 h2 {
-  font-size: 28px;
-  margin-bottom: 12px;
+    margin: 24px 0 8px;
+    font-size: 15px;
 }
 
-p {
-  color: #cbd5e1;
-  margin-bottom: 30px;
+.row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
 }
 
-.btn {
-  display: inline-block;
-  text-decoration: none;
-  padding: 12px 24px;
-  border: none;
-  border-radius: 4px;
-  cursor: pointer;
-  background: #3b82f6;
-  color: white;
-  font-weight: 600;
-  font-size: 16px;
+button,
+input {
+    font: inherit;
+    padding: 8px 14px;
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    background: var(--field);
+    color: var(--text);
+}
+
+button {
+    cursor: pointer;
+}
+
+button:hover {
+    border-color: var(--accent);
+}
+
+pre {
+    margin-top: 24px;
+    padding: 16px;
+    min-height: 120px;
+    border-radius: 8px;
+    border: 1px solid var(--line);
+    background: var(--field);
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
 }
 </style>

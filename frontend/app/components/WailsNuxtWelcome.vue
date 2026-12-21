@@ -5,182 +5,268 @@ const name = ref("");
 const greetings = ref("");
 
 async function shutdown() {
-  await Application.Quit();
+    await Application.Quit();
 }
 
 async function greetMe() {
-  const res = await GreetService.Greet(name.value);
-  greetings.value = res;
+    const res = await GreetService.Greet(name.value);
+    greetings.value = res;
 }
 
 async function openURL(url: string) {
-  await Browser.OpenURL(url);
+    await Browser.OpenURL(url);
 }
 </script>
 
 <template>
-  <main class="welcome">
-    <section class="card">
-      <div class="brand">
-        <img
-          src="/wails.png"
-          alt="Wails"
-          @click="openURL('https://v3.wails.io')"
-        />
-        <span>+</span>
-        <img src="/nuxt.png" alt="Nuxt" @click="openURL('https://nuxt.com')" />
-      </div>
+    <main class="welcome">
+        <div class="content">
+            <div class="brand">
+                <button
+                    class="logo"
+                    type="button"
+                    @click="openURL('https://v3.wails.io')"
+                >
+                    <img src="/wails.png" alt="Wails" />
+                </button>
+                <span aria-hidden="true">+</span>
+                <button
+                    class="logo"
+                    type="button"
+                    @click="openURL('https://nuxt.com')"
+                >
+                    <img src="/nuxt.png" alt="Nuxt" />
+                </button>
+            </div>
 
-      <h1>Welcome 👋</h1>
+            <h1>Your app is running</h1>
+            <p class="subtitle">
+                Wails and Nuxt are connected. Type your name to test a call to
+                Go.
+            </p>
 
-      <p class="subtitle">Wails + Nuxt application is running successfully.</p>
+            <form class="greet" @submit.prevent="greetMe">
+                <input
+                    v-model="name"
+                    type="text"
+                    placeholder="Your name"
+                    aria-label="Your name"
+                />
+                <button class="primary" type="submit">Say hello</button>
+            </form>
 
-      <div class="divider"></div>
+            <p class="message" aria-live="polite">{{ greetings }}</p>
 
-      <div class="greet-box">
-        <input v-model="name" type="text" placeholder="Enter your name..." />
+            <footer>
+                <NuxtLink to="/test">Open test page</NuxtLink>
+                <button class="quit" type="button" @click="shutdown">
+                    Quit app
+                </button>
+            </footer>
+        </div>
 
-        <button @click="greetMe">Say Hello</button>
-      </div>
-
-      <p v-if="greetings" class="message">
-        {{ greetings }}
-      </p>
-
-      <div class="actions">
-        <NuxtLink to="/test">Test Page</NuxtLink>
-        <NuxtLink class="warning" to="/not-found">Not Found Page</NuxtLink>
-        <button class="danger" @click="shutdown">Exit App</button>
-      </div>
-    </section>
-  </main>
+        <aside class="art" aria-hidden="true">
+            <pre>
+GreetService.Greet("{{ name || "..." }}")
+{{ greetings || "// waiting for Go" }}</pre>
+        </aside>
+    </main>
 </template>
 
 <style scoped>
 :global(*) {
-  margin: 0;
-  padding: 0;
-  box-sizing: border-box;
-}
-
-:global(html),
-:global(body) {
-  width: 100%;
-  height: 100%;
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
 }
 
 .welcome {
-  min-height: 100vh;
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  background: radial-gradient(circle at top, #1e293b, #020617);
-  padding: 24px;
-  color: white;
+    --bg: #f7f8fa;
+    --text: #1c2230;
+    --muted: #5d6678;
+    --line: #d8dce4;
+    --field: #ffffff;
+    --accent: #c4323d;
+
+    min-height: 100vh;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    background: var(--bg);
+    color: var(--text);
+    font-family:
+        system-ui,
+        -apple-system,
+        "Segoe UI",
+        sans-serif;
 }
 
-.card {
-  width: 100%;
-  max-width: 720px;
-  padding: 24px;
-  border-radius: 12px;
-  background: rgba(255, 255, 255, 0.08);
-  backdrop-filter: blur(12px);
-  text-align: center;
-  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 8px;
+@media (prefers-color-scheme: dark) {
+    .welcome {
+        --bg: #171a21;
+        --text: #eceef3;
+        --muted: #9ba3b4;
+        --line: #323845;
+        --field: #1f232c;
+        --accent: #d9434e;
+    }
+}
+
+.content {
+    width: 100%;
+    max-width: 484px;
+    padding: 32px;
+    place-self: center;
+}
+
+.art {
+    position: relative;
+    overflow: hidden;
+    display: flex;
+    align-items: flex-end;
+    padding: 48px;
+    color: #fff;
+    background: linear-gradient(150deg, #1d2b53, #6d2b5c 55%, #d9434e);
+}
+
+/* lingkaran konsentris sebagai hiasan */
+.art::before {
+    content: "";
+    position: absolute;
+    width: 120vmin;
+    aspect-ratio: 1;
+    top: -40vmin;
+    right: -40vmin;
+    border-radius: 50%;
+    background: repeating-radial-gradient(
+        circle,
+        transparent 0 47px,
+        rgba(255, 255, 255, 0.14) 47px 48px
+    );
+}
+
+.art pre {
+    position: relative;
+    font:
+        15px/1.8 ui-monospace,
+        Consolas,
+        monospace;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
 }
 
 .brand {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 16px;
-  margin-bottom: 2px;
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    margin-bottom: 32px;
+    color: var(--muted);
 }
 
-.brand img {
-  width: 200px;
-  height: 200px;
-  object-fit: contain;
-  cursor: pointer;
+.logo {
+    display: flex;
+    background: none;
+    border: none;
+    cursor: pointer;
 }
 
-.brand span {
-  font-size: 32px;
-  opacity: 0.7;
+.logo img {
+    height: 48px;
+    width: auto;
+    max-width: 150px;
+    object-fit: contain;
 }
 
 h1 {
-  font-size: 34px;
-  margin-bottom: 8px;
+    font-size: 28px;
+    letter-spacing: -0.01em;
+    margin-bottom: 8px;
 }
 
 .subtitle {
-  color: #cbd5e1;
+    color: var(--muted);
+    line-height: 1.6;
+    margin-bottom: 24px;
 }
 
-.divider {
-  height: 1px;
-  width: 100%;
-  background: rgba(255, 255, 255, 0.15);
-  margin: 24px 0;
+.greet {
+    display: flex;
+    gap: 8px;
 }
 
-.greet-box {
-  width: 100%;
-  max-width: 420px;
-  display: flex;
-  gap: 10px;
+input,
+.primary {
+    font: inherit;
+    padding: 10px 14px;
+    border-radius: 8px;
 }
 
 input {
-  flex: 1;
-  padding: 12px;
-  border-radius: 4px;
-  border: none;
-  outline: none;
-  background: white;
+    flex: 1;
+    min-width: 0;
+    border: 1px solid var(--line);
+    background: var(--field);
+    color: var(--text);
 }
 
-button,
-.actions a {
-  padding: 12px 18px;
-  border-radius: 4px;
-  border: none;
-  cursor: pointer;
-  text-decoration: none;
-  background: #22c55e;
-  color: white;
-  font-weight: 600;
-  font-size: 16px;
+.primary {
+    border: 1px solid var(--accent);
+    background: var(--accent);
+    color: #fff;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.primary:hover {
+    filter: brightness(1.08);
+}
+
+input:focus-visible,
+button:focus-visible,
+a:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
 }
 
 .message {
-  margin-top: 20px;
-  color: #86efac;
+    min-height: 24px;
+    margin: 12px 0 24px;
 }
 
-.actions {
-  margin-top: 10px;
-  display: flex;
-  justify-content: center;
-  gap: 12px;
+footer {
+    display: flex;
+    justify-content: space-between;
+    padding-top: 16px;
+    border-top: 1px solid var(--line);
+    font-size: 14px;
 }
 
-.actions a {
-  background: #3b82f6;
+footer a,
+.quit {
+    font: inherit;
+    background: none;
+    border: none;
+    color: var(--muted);
+    text-decoration: none;
+    cursor: pointer;
 }
 
-.danger {
-  background: #ef4444;
+footer a:hover {
+    color: var(--text);
+    text-decoration: underline;
 }
 
-.warning {
-  color: #020617 !important;
-  background: #f9d740 !important;
+.quit:hover {
+    color: var(--accent);
+}
+
+@media (max-width: 720px) {
+    .welcome {
+        grid-template-columns: 1fr;
+    }
+
+    .art {
+        min-height: 180px;
+        padding: 24px;
+    }
 }
 </style>

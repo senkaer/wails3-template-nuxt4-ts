@@ -18,7 +18,7 @@ export default defineNuxtConfig({
   },
   vite: {
     optimizeDeps: {
-      include: ["@vue/devtools-core", "@vue/devtools-kit", "@wailsio/runtime"],
+      include: ["@wailsio/runtime"],
     },
   },
   // Auto Imports
