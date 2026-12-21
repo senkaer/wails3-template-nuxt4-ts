@@ -2,7 +2,7 @@
 
 A minimal [Wails v3](https://v3.wails.io/) template based on [Nuxt v4.7](https://nuxt.com/) ecosystem, combining the developer experience of Nuxt with the amazing performance of Wails to build cross-platform desktop GUI apps.
 
-<img width="1032" height="674" alt="Screenshot_20261221_123036" src="https://github.com/user-attachments/assets/25705e7c-2d60-4fe2-939d-967521cea6f2" />
+<img width="1032" height="674" alt="Wails 3 with Nuxt 4.7 Desktop" src="https://github.com/user-attachments/assets/25705e7c-2d60-4fe2-939d-967521cea6f2" />
 
 ## Tech Stack
 
@@ -32,24 +32,30 @@ wails3 init -n "Your Project Name" -t https://github.com/senkaer/wails3-template
 Start the development server with hot-reload:
 
 ```bash
+wails3 dev
+# or
 wails3 task dev
 ```
 
 ## Build
 
-Compile and build app:
+**Compile and build app:**
 
 ```bash
+wails3 build
+# or
 wails3 task build
 ```
 
-Packaging:
+The output binary will be available in the `bin/` directory.
+
+**Packaging:**
 
 ```bash
+wails3 package
+# or
 wails3 task package
 ```
-
-The output binary will be available in the `bin/` directory.
 
 ## Having a Problem?
 
