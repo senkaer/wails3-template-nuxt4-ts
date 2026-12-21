@@ -1,15 +1,15 @@
-# Wails v3 Template With Nuxt v4
+# Wails v3.0 Template With Nuxt v4.7
 
 A minimal [Wails v3](https://v3.wails.io/) template based on [Nuxt v4](https://nuxt.com/) ecosystem, combining the developer experience of Nuxt with the amazing performance of Wails to build cross-platform desktop GUI apps.
 
-<img width="1160" height="789" alt="Wails v3 Template for Nuxt v4" src="https://github.com/user-attachments/assets/c3793c37-a516-4fe1-a935-ea4e6482fb7d" />
+<img width="1032" height="674" alt="Screenshot_20261221_123036" src="https://github.com/user-attachments/assets/25705e7c-2d60-4fe2-939d-967521cea6f2" />
 
 ## Tech Stack
 
 | Module   | Technology |
 | -------- | ---------- |
 | Desktop  | Wails v3   |
-| Frontend | Nuxt v4    |
+| Frontend | Nuxt v4.7  |
 
 ## Prerequisites
 
